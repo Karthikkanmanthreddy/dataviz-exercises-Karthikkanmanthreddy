@@ -1,6 +1,8 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
+from pathlib import Path
+
 
 # Page configuration
 st.set_page_config(
@@ -17,19 +19,22 @@ st.markdown("""
 Explore Europe's electricity generation, renewable energy growth,
 country-level performance and carbon emissions from 2015 to 2025.
 """)
-
 # Load dataset
 @st.cache_data
 def load_data():
-    data = pd.read_csv("Dataset/ember_electricity_data.csv")
+    BASE_DIR = Path(__file__).resolve().parent.parent
+
+    data = pd.read_csv(
+        BASE_DIR / "Dataset" / "ember_electricity_data.csv"
+    )
+
     data["Date"] = pd.to_datetime(data["Date"])
     data["Year"] = data["Date"].dt.year
+
     return data
 
-df = load_data()
 
-# Display dataset information
-st.success("Dataset loaded successfully!")
+df = load_data()
 
 st.write("Dataset dimensions:", df.shape)
 
